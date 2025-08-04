@@ -1,4 +1,4 @@
-# How to create a project.
+## How to create a project.
 
 1 Navigate to the Spike Prime Website (https://spike.legoeducation.com/)
 
