@@ -39,7 +39,9 @@ hello()
 ## Add a Parameter
 In the example above, the hello() function has no parameters, so it only writes “Hello World” on the Light Matrix each time you call it. To make it more dynamic, we'll add a parameter (ie variable) inside the parentheses of the function definition. The function's block of code can then use this parameter to do something different based on its value.
 
-The example code below adds a parameter to the hello() function called _name_.  Inside the function block we've now changed the input for the write() fuction to: ```python 'Hello, ' + name + '!'```. Notice the + operator, which lets you add pieces of text together. Text is also known as a string, or type str. It is surrounded by either single (') or double (") straight quotation marks, using the same type around a given text string. The updated hello() function has one required parameter of type str, so you can pass the string 'World' as an argument when you call it to write “Hello, World!” on the Light Matrix.
+The example code below adds a parameter to the hello() function called _name_.  Inside the function block we've now changed the input for the write() fuction to: ```'Hello, ' + name + '!'```. Notice the + _operator_, which lets you add pieces of text together. Operators are symbols you already know like ```+ - * /``` (plus, minus, multiply, divide)
+
+Text is also known as a string, or type str. It is surrounded by either single (') or double (") straight quotation marks, using the same type around a given text string. The updated hello() function has one required parameter of type str, so you can pass the string 'World' as an argument when you call it to write “Hello, World!” on the Light Matrix.
 
 Try running the example code. Don’t forget to delete any existing code from the Code Editor before you copy, paste, and run your new code.
 
