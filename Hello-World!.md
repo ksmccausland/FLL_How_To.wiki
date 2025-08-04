@@ -56,3 +56,16 @@ You’ll see the text “Hello, World!” scrolling across the Light Matrix once
 
 ## String, Integer, and Float Data Types
 In the hello() function above we created the parameter name.  Parameters or variables are used to store information in a program and it's important to know the different types.  Text is also known as a string, or type ```str```. It can be surrounded by either single (') or double (") straight quotation marks, but make sure you're using the same type around a given text string. In our example above we said ```'World'```, but we could have also said ```"World"```.
+
+The two other main types of data store numbers.  Integers, or ```int``` in python, are whole numbers, including negatives, ie ```-2,-1,0,1,2,...```.  Float on the other hand, ```float``` in code, has a decimal value, ie ```-1.1, -0.5, 1.56```.  It's important to know that float require _significantly_ more processing power and should be avoided if possible.  We'll talk about ways to get around this later, but sometimes it can't be avoided...namely division.
+
+Lastly you need to know that some functions won't work if they receive data as a type they are not expecting!  For example in our ```hello(name)``` function above, ```name``` is used by the ```light_matrix.write()``` function.  This function ONLY accepts string data, hence ```name``` can ONLY be a string value.  If we changed ```'World'``` to ```1```, our code will no longer work and we'll get an error displayed in the console.  We'll go over how to use the console later, but try running the code below.
+
+```python
+from hub import light_matrix
+
+def hello(name):
+    light_matrix.write('Hello, ' + name + '!')
+
+hello(1)
+```
