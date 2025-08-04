@@ -11,6 +11,7 @@ light_matrix.write('Hello, World!')
 ```
 
 3 Paste your code into the Code Editor.
+
 4 Press the Play button to run the program.
 
 You should see the text “Hello, World!” scrolling across the Light Matrix.
