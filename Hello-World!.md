@@ -2,19 +2,19 @@ It’s a tradition when learning a new programming language to create a “Hello
 
 1 Make sure the Code Editor is empty by deleting any existing code.
 2 Press the Copy icon in the top right corner of the example below to copy the code.
-3 Paste your code into the Code Editor.
-4 Press the Play button to run the program.
-
 ```python
 from hub import light_matrix
 
 light_matrix.write('Hello, World!')
-You’ll see the text “Hello, World!” scrolling across the Light Matrix.
 ```
+3 Paste your code into the Code Editor.
+4 Press the Play button to run the program.
+
+You should see the text “Hello, World!” scrolling across the Light Matrix.
 
 Let’s look at the code line by line.
 
-The first line imports the light_matrix module **from **the hub module, which controls the Light Matrix of the Hub. After importing a module, you can use its various functions.
+The first line **imports** the light_matrix module **from **the hub module, which controls the Light Matrix of the Hub. After importing a module, you can use its various functions.
 
 The final line calls the write() function from the light_matrix module to write “Hello, World!” on the Light Matrix.
 
