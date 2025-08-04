@@ -1,8 +1,8 @@
 It’s a tradition when learning a new programming language to create a “Hello, World!” program. You’re going to write “Hello, World!” on the Light Matrix of the SPIKE Prime Hub. First, make sure your SPIKE Prime Hub is turned on and connected to the SPIKE App. Then follow these four steps:
 
-1.   1 Make sure the Code Editor is empty by deleting any existing code.
+1. Make sure the Code Editor is empty by deleting any existing code.
 
-2.   2 Press the Copy icon in the top right corner of the example below to copy the code.
+2. Press the Copy icon in the top right corner of the example below to copy the code.
 
 ```python
 from hub import light_matrix
