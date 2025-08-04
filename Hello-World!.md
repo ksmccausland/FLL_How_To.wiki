@@ -2,11 +2,13 @@ It’s a tradition when learning a new programming language to create a “Hello
 
 1 Make sure the Code Editor is empty by deleting any existing code.
 2 Press the Copy icon in the top right corner of the example below to copy the code.
+
 ```python
 from hub import light_matrix
 
 light_matrix.write('Hello, World!')
 ```
+
 3 Paste your code into the Code Editor.
 4 Press the Play button to run the program.
 
