@@ -14,7 +14,7 @@ You should see the text “Hello, World!” scrolling across the Light Matrix.
 
 Let’s look at the code line by line.
 
-The first line **imports** the light_matrix module **from **the hub module, which controls the Light Matrix of the Hub. After importing a module, you can use its various functions.
+The first line _imports_ the light_matrix module _from_ the hub module, which controls the Light Matrix of the Hub. After importing a module, you can use its various functions.
 
 The final line calls the write() function from the light_matrix module to write “Hello, World!” on the Light Matrix.
 
