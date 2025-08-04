@@ -7,10 +7,12 @@ You write code in the Code Editor, which has features to help you write it corre
 
 Syntax highlighting in the Code Editor shows comments, keywords, text, and numbers in different colors so the code is easier to read. In the code below, the comment on the first line is green, the keywords print, if, and True are blue, the text 'LEGO' is magenta, and the number 123 is orange.
 
+```python
 # This is a comment.
 print('LEGO')
 if True:
     print(123)
+```
 
 SPIKE Prime Modules
 To control the SPIKE Prime Hub, sensors, and motors, you’ll need the SPIKE Prime modules. Modules are used to organize related code. There’s one for each SPIKE Prime component, e.g., the motor module contains the code to control the motors. To use the functionality of a module, first import it with the import statement:
