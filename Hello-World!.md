@@ -39,17 +39,20 @@ hello()
 ## Add a Parameter
 In the example above, the hello() function has no parameters, so it only writes “Hello World” on the Light Matrix each time you call it. To make it more dynamic, we'll add a parameter (ie variable) inside the parentheses of the function definition. The function's block of code can then use this parameter to do something different based on its value.
 
-The example code below adds a parameter to the hello() function called _name_.  Inside the function block we've now changed the input for the write() fuction to: ```'Hello, ' + name + '!'```. Notice the + _operator_, which lets you add pieces of text together. Operators are some symbols you already know like ```+ - * /``` (plus, minus, multiply, divide) and more we'll cover later.  The allow you to change and alter data.  For example, if we say ```1 + 2``` we know that the ```+``` operator combines 1 and 2 to become 3.
-
-Text is also known as a string, or type str. It is surrounded by either single (') or double (") straight quotation marks, using the same type around a given text string. The updated hello() function has one required parameter of type str, so you can pass the string 'World' as an argument when you call it to write “Hello, World!” on the Light Matrix.
+The example code below adds a parameter to the hello() function called _name_.  Inside the function block we've now changed the input for the write() fuction to: ```'Hello, ' + name + '!'```. Notice the + _operator_, which lets you add pieces of text together. Operators are some symbols you already know like ```+ - * /``` (plus, minus, multiply, divide) and more we'll cover later.  They allow you to change and alter data.  For example, if we say ```1 + 2``` we know that the ```+``` operator combines 1 and 2 to become 3.
 
 Try running the example code. Don’t forget to delete any existing code from the Code Editor before you copy, paste, and run your new code.
 
-
+```python
 from hub import light_matrix
 
 def hello(name):
     light_matrix.write('Hello, ' + name + '!')
 
 hello('World')
+```
+
 You’ll see the text “Hello, World!” scrolling across the Light Matrix once again.
+
+## String, Integer, and Float Data Types
+In the hello() function above we created the parameter name.  Parameters or variables are used to store information in a program and it's important to know the different types.  Text is also known as a string, or type ```str```. It can be surrounded by either single (') or double (") straight quotation marks, but make sure you're using the same type around a given text string. In our example above we said ```'World'```, but we could have also said ```"World"```.
