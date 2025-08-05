@@ -13,7 +13,7 @@ Within the ```motor``` module we have the following basic run functions availabl
 * ```run_for_time(port, duration, velocity, *stop, *acceleration, *deceleration)```
 * ```stop(port, *stop)```
 
-For the above functions ```port``` is where the motor is plugged into the hub and in the form ```port.A```, ```port.B```, etc...  Velocity will be the speed at which the motor rotates in degrees per second (deg/sec); so a speed value of 360 means the motor will complete 1 rotation in 1 second.
+For the above functions ```port``` is where the motor is plugged into the hub and in the form ```port.A```, ```port.B```, etc...  Velocity will be the speed at which the motor rotates in degrees per second (deg/sec); so a speed value of 360 means the motor will complete 1 rotation in 360 seconds.
 
 ```python
 import motor
