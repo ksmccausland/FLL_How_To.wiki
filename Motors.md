@@ -24,11 +24,85 @@ Let's run the following program and check out how each of these ```stop``` condi
 
 ```python
 import motor
-from hub import port
+from hub import port, button, light_matrix, sound
+import runloop
 
-def 
-# run
-run_for_degrees(port.A
+VELOCITY = 300
+TURN = 90
+
+step = 0
+
+# motor will spin 90 degrees and then apply each stop condition after pressing the forward or backward button
+def motor_test(step):
+    # brake
+    if step == 0:
+        light_matrix.write("Brake")
+        motor.run_for_degrees(port.A, TURN, VELOCITY, stop=motor.BRAKE)
+    # coast
+    elif step == 1:
+        light_matrix.write("Coast")
+        motor.run_for_degrees(port.A, TURN, VELOCITY, stop=motor.COAST)
+    # continue
+    elif step == 2:
+        light_matrix.write("Continue")
+        motor.run_for_degrees(port.A, TURN, VELOCITY, stop=motor.CONTINUE)
+    # hold
+    elif step == 3:
+        light_matrix.write("Hold")
+        motor.run_for_degrees(port.A, TURN, VELOCITY, stop=motor.HOLD)
+
+# This function returns `True` if the left button is pressed.
+def left_pressed():
+    return button.pressed(button.LEFT) > 0
+
+# This function returns `True` if the right button is pressed.
+def right_pressed():
+    return button.pressed(button.RIGHT) > 0
+
+# This coroutine continuously checks if the left button is pressed.
+async def check_button_left():
+    global step
+
+    while True:
+        # Wait until the left button is pressed.
+        while not left_pressed():
+            await runloop.sleep_ms(1)
+
+        # When it's pressed make a short beep and increase step by 1
+        sound.beep(880, 200, 100)
+        step = step + 1
+        if step > 3:
+            step = 0
+        print(step)
+        motor_test(step)
+
+        # Wait until the left button is released.
+        while left_pressed():
+            await runloop.sleep_ms(1)
+
+# This coroutine continuously checks if the right button is pressed.
+async def check_button_right():
+    global step
+
+    while True:
+        # Wait until the left button is pressed.
+        while not right_pressed():
+            await runloop.sleep_ms(1)
+
+        # When it's pressed make a short beep and increase step by 1
+        sound.beep(880, 200, 100)
+        step = step - 1
+        if step < 0:
+            step = 3
+        print(step)
+        motor_test(step)
+
+        # Wait until the left button is released.
+        while right_pressed():
+            await runloop.sleep_ms(1)
+
+runloop.run(check_button_left(), check_button_right())
+```
 
 Keep in mind that motors are capable of the following speeds:
 * Small motor: 660
