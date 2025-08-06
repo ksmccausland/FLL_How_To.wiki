@@ -18,9 +18,9 @@ For the above functions the ```port``` parameter is where the motor is plugged i
 * ```motor.BRAKE```: the motor will resist additional motion, but can still be turned
 * ```motor.COAST```: the motor will not resist motion and will be easiest to move
 * ```motor.CONTINUE```: motor will not stop and will continue to run at velocity until stopped by another function call
-* ```motor.HOLD```: motor will actively hold it position and if moved will try to return to stopped position
+* ```motor.HOLD```: motor will actively hold it's position and if moved will try to return to stopped position
 
-Let's run the following program and check out how each of these ```stop``` conditions work on one of our robot's wheels.
+The following program will allow you to check out how each of these ```stop``` conditions work on one of our robot's wheels.
 
 ```python
 import motor
