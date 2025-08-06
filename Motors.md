@@ -1,6 +1,6 @@
 Now that you have a basic understanding of Python code lets start applying it with more focus, starting with motors.  The goal of these following sections is to be a quick reference guide for you to refer back to and borrow code examples from.
 
-To run a motor we'll need to first ```import``` the ```motor``` module and the ```port``` module.  Remember the ```port``` module is under the ```hub``` module so we'll use the ```from hub import port``` statement.  You will need BOTH of these import statements at the top of any programs you create which use a motor.
+To run a motor we'll need to first ```import``` the ```motor``` and ```port``` module.  Remember the ```port``` module is under the ```hub``` module so we'll use the ```from hub import port``` statement.  You will need BOTH of these import statements at the top of any programs you create which use a motor.
 
 ```python
 import motor
