@@ -20,7 +20,7 @@ For the above functions the ```port``` parameter is where the motor is plugged i
 * ```motor.CONTINUE```: motor will not stop and will continue to run at velocity until stopped by another function call
 * ```motor.HOLD```: motor will actively hold it's position and if moved will try to return to stopped position
 
-The following program will allow you to check out how each of these ```stop``` conditions work on one of our robot's wheels.
+The following program will allow you to check out how each of these ```stop``` conditions work on one of our robot's wheels.  When the program runs you can toggle between the different modes by pushing the left and right buttons on the hub.  When you push the button the light matrix will display what stop mode the motor is in, the wheel will spin 90 degrees, and the stop mode will then activate.  After the wheel has moved try to spin the wheel by hand.  You should notice that in ```BRAKE``` the motor is difficult to spin compared to ```COAST```, ```CONTINUE``` the motor doesn't stop until you push a button, and ```HOLD``` the motor is very difficult to move and even if it does budge a little, it will return back to it's hold position (*note that if you are able to move the motor too far the ```HOLD``` position it will release and default to brake).
 
 ```python
 import motor
