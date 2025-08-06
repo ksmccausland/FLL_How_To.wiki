@@ -13,7 +13,13 @@ Within the ```motor``` module we have the following basic run functions availabl
 * ```run_for_time(port, duration, velocity, *stop, *acceleration, *deceleration)```
 * ```stop(port, *stop)```
 
-For the above functions the ```port``` parameter is where the motor is plugged into the hub and in the form ```port.A```, ```port.B```, etc...  Velocity will be the speed at which the motor rotates in degrees per second (deg/sec).  Parameters without the ```*``` must have a value/input for the function to work.  The parameters with ```*``` at the beginning are optional, and if used will need to be named, ie ```run(port.A, 360, acceleration=10000)```.  If these parameters are not defined during the function call they will each get a default value.  ```acceleration``` and ```deceleration``` default to 1000 and can have a value from 1-10000.  Default acceleration will likely be good for most motor applications.  The last parameter to discuss is ```stop```.  This parameter tells a motor what state to go into when the function ends.  ```stop``` can have one of the following values: 
+For the above functions the ```port``` parameter is where the motor is plugged into the hub and in the form ```port.A```, ```port.B```, etc...  Velocity will be the speed at which the motor rotates in degrees per second (deg/sec).  Keep in mind that each different motor has a _max_ speed listed below:
+
+* Small motor: 660
+* Medium motor: 1110
+* Large motor: 1050
+
+Parameters without the ```*``` must have a value/input for the function to work.  The parameters with ```*``` at the beginning are optional, and if used will need to be named, ie ```run(port.A, 360, acceleration=10000)```.  If these parameters are not defined during the function call they will each get a default value.  ```acceleration``` and ```deceleration``` default to 1000 and can have a value from 1-10000.  Default acceleration will likely be good for most motor applications.  The last parameter to discuss is ```stop```.  This parameter tells a motor what state to go into when the function ends.  ```stop``` can have one of the following values: 
 
 * ```motor.BRAKE```: the motor will resist additional motion, but can still be turned
 * ```motor.COAST```: the motor will not resist motion and will be easiest to move
@@ -32,7 +38,7 @@ TURN = 90
 
 step = 0
 
-# motor will spin 90 degrees and then apply each stop condition after pressing the forward or backward button
+# motor will spin 90 degrees and then apply the stop condition corresponding to the step value
 def motor_test(step):
     # brake
     if step == 0:
@@ -104,7 +110,5 @@ async def check_button_right():
 runloop.run(check_button_left(), check_button_right())
 ```
 
-Keep in mind that motors are capable of the following speeds:
-* Small motor: 660
-* Medium motor: 1110
-* Large motor: 1050
+Let's take a look at the motor run functions.  The two main functions you'll use are likely ```motor.run_for_degrees()``` and ```motor.run_for_time()```.
+In FLL the main reason to use ```run_for_time()``` is if you anticipate the motor stalling or being stopped by what it's interacting with.  Let's imagine you set your drive motor to go forward 720 degrees, but before the motor reaches 720 your robot runs into a wall.  If the wheel can no longer spin, ie the motor has stalled, then function cannot complete and your program may become stuck at that line!
