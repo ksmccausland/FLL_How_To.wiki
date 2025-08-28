@@ -9,8 +9,8 @@ from hub import port
 
 Within the ```motor``` module we have the following basic run functions available:
 * ```run(port, velocity, *acceleration)```
-* ```run_for_degrees(port, velocity, *stop, *acceleration, *deceleration)```
-* ```run_for_time(port, duration, velocity, *stop, *acceleration, *deceleration)```
+* ```run_for_degrees(port, velocity, *stop, *acceleration, *deceleration) - awaitable```
+* ```run_for_time(port, duration, velocity, *stop, *acceleration, *deceleration) - awaitable```
 * ```stop(port, *stop)```
 
 The two main functions you'll likely use most are ```motor.run_for_degrees()``` and ```motor.run_for_time()```.
