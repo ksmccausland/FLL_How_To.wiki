@@ -1,4 +1,4 @@
-Drive your robot you'll need to move two motors together at the same time.  While you could write your own drive function, LEGO python provides a module called ```motor_pair``` to simplify this.  To use the ```motor_pair``` module we import it like so:
+To drive your robot you'll need to move two motors together at the same time.  While you could write your own drive function, LEGO python provides a module called ```motor_pair``` to simplify this.  To use the ```motor_pair``` module we import it like so:
 
 ```python
 import motor_pair
