@@ -4,7 +4,7 @@ To drive your robot you'll need to move two motors together at the same time.  W
 import motor_pair
 ```
 
-We will also need to create a motor pair or tell the robot which two motors/ports are the drive motors.  To do this we have the following two functions.  You are allowed to create up to 3 pairs on a robot, each will have it's own value.  During a ```pair()``` call we'll need to specify the value of the one we're creating.  Since it will typically be just one, we'll use the first one, which can be called from the ```motor_pair``` module as ```motor_pair.PAIR_1```; see example code below.  For the ```pair``` function, after saying which pair we're creating, we then need to specify the port of the motor for the right and left.  We do that using the ```port``` module, again see example code below.
+We will also need to create a motor pair or tell the robot which two motors/ports are the drive motors.  To do this we have the following two functions.  You are allowed to create up to 3 pairs on a robot, each will have it's own value.  During a ```pair()``` call we'll need to specify the value of the one we're creating.  Since it will typically be just one, we'll use the first one, which can be called from the ```motor_pair``` module as ```motor_pair.PAIR_1```; see example code below.  For the ```pair()``` function, after saying which pair we're creating, we then need to specify which port is for the right and left motors.  We do that using the ```port``` module, again see example code below.  We can also use the ```unpair()``` function to undo a pair, but you're unlikely to use this in FLL.
 
 * ```pair(pair, left, right)```
 * ```unpair(pair)```
