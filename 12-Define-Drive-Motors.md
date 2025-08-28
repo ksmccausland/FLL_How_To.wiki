@@ -27,4 +27,8 @@ We then get access to the following functions:
 * ```move_tank_for_time(pair, duration, left_velocity, right_velocity, *stop, *acceleration, deceleration) - awaitable```
 * ```stop(pair, *stop)```
 
-For all the above functions, pair will be our motor pair created previously, or for most cases ```motor_pair.PAIR_1```.
+For all the above functions, pair will be our motor pair or for most FLL cases ```motor_pair.PAIR_1```.  Degrees and duration will be same as the motor functions from the previous section, namely the number of degrees for the motors to rotate or the time to keep rotating for in milliseconds (ms).  Note 1sec = 1000ms.  Stop, acceleration and deceleration are also the same as explained in the previous motor module and are also optional.  Remember for optional parameters we will need to specify the parameter name to assign a value:
+
+```python
+motor_pair.move_tank_for_degrees(motor_pair.PAIR_1, 400, 400, stop = motor.HOLD, acceleration = 1000)
+```
