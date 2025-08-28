@@ -13,7 +13,10 @@ Within the ```motor``` module we have the following basic run functions availabl
 * ```run_for_time(port, duration, velocity, *stop, *acceleration, *deceleration)```
 * ```stop(port, *stop)```
 
-For the above functions the ```port``` parameter is where the motor is plugged into the hub and in the form ```port.A```, ```port.B```, etc...  Velocity will be the speed at which the motor rotates in degrees per second (deg/sec).  Keep in mind that each different motor has a _max_ speed listed below:
+The two main functions you'll likely use most are ```motor.run_for_degrees()``` and ```motor.run_for_time()```.
+In FLL the main reason to use ```run_for_time()``` is if you anticipate the motor stalling or being stopped by what it's interacting with.  Let's imagine you set a motor with an arm on it to spin 720 degrees, but before the motor reaches 720 the arm runs into a wall!  If the motor can no longer spin, ie it has stalled, then function cannot complete and your program may become stuck at that line!  For cases where this is a possibility it is better to use ```run_for_time()```.  That way, if you motor does stall, the program will still continue on after the time has completed.  And while the above two functions are simple on their own, when creating your own functions you'll likely use the ```run()``` and ```stop()``` functions to have a motor run until a condition is met.
+
+For all the above functions the ```port``` parameter is where the motor is plugged into the hub and in the form ```port.A```, ```port.B```, etc...  Velocity will be the speed at which the motor rotates in degrees per second (deg/sec).  Keep in mind that each different motor has a _max_ speed listed below:
 
 * Small motor: 660
 * Medium motor: 1110
@@ -109,6 +112,3 @@ async def check_button_right():
 
 runloop.run(check_button_left(), check_button_right())
 ```
-
-Let's take a look at the motor run functions.  The two main functions you'll use are likely ```motor.run_for_degrees()``` and ```motor.run_for_time()```.
-In FLL the main reason to use ```run_for_time()``` is if you anticipate the motor stalling or being stopped by what it's interacting with.  Let's imagine you set your drive motor to go forward 720 degrees, but before the motor reaches 720 your robot runs into a wall.  If the wheel can no longer spin, ie the motor has stalled, then function cannot complete and your program may become stuck at that line!
