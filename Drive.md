@@ -1,0 +1,30 @@
+Drive your robot you'll need to move two motors together at the same time.  While you could write your own drive function, LEGO python provides a module called ```motor_pair``` to simplify this.  To use the ```motor_pair``` module we import it like so:
+
+```python
+import motor_pair
+```
+
+We will also need to create a motor pair or tell the robot which two motors/ports are the drive motors.  To do this we have the following two functions.  You are allowed to create up to 3 pairs on a robot, each will have it's own value.  During a ```pair``` call we'll need to specify the value of the one we're using.  Since it will typically be just one, we'll use the first one which can be called from the ```motor_pair``` module as ```motor_pair.PAIR_1```; see example code below.  For the ```pair``` function, after saying which pair we're creating, we then need to specify the port of the motor for the right and left.  We do that using the ```port``` module, again see example code below.
+
+* ```pair(pair, left, right)```
+* ```unpair(pair)```
+
+```python
+import motor_pair
+from hub import port
+
+# code to pair to motors to motor pair value 1 with left motor plugged into port A and right motor in port B
+motor_pair.pair(motor_pair.PAIR_1, port.A, port.B)
+```
+
+We then get access to the following functions:
+
+* ```move(pair, steering, *velocity, *acceleration)```
+* ```move_for_degrees(pair, degrees, steering, *velocity, *stop, *acceleration, *deceleration) - awaitable```
+* ```move_for_time(pair, duration, steering, *velocity, *stop, *acceleration, *deceleration) - awaitable```
+* ```move_tank(pair, lef_velocity, right_velocity, *acceleration)```
+* ```move_tank_for_degrees(pair, degrees, left_velocity, right_velocity, *stop, *acceleration, deceleration) - awaitable```
+* ```move_tank_for_time(pair, duration, left_velocity, right_velocity, *stop, *acceleration, deceleration) - awaitable```
+* ```stop(pair, *stop)```
+
+For all the above functions, pair will be our motor pair created previously, or for most cases ```motor_pair.PAIR_1```.
