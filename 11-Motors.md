@@ -28,7 +28,7 @@ motor.run(port.A, 500)
 motor.run(port.A, 400, acceleration=250)
 ```
 
-### ```run_for_degrees() - await```
+### ```run_for_degrees() - awaitable```
 Spin the motor in ```port``` for the specified number of ```degrees``` at constant speed ```velocity```.  Optional to provide what motor should do upon completion via ```stop``` parameter and how fast to accelerate and decelerate.  Function can use the ```await``` call to wait for it to complete before running next.
 
 ```python
@@ -53,7 +53,7 @@ motor.run_for_degrees(port.A, 720, 500, stop=motor.HOLD)
 await motor.run_for_degrees(port.A, 360, 500)
 ```
 
-### ```run_for_time() - await```
+### ```run_for_time() - awaitable```
 Spin the motor in ```port``` for the specified amount of time in milliseconds as ```duration``` at constant speed ```velocity```.  Optional to provide what motor should do upon completion via ```stop``` parameter and how fast to accelerate and decelerate.  Function can use the ```await``` call to wait for it to complete before running next.
 
 ```python
