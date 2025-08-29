@@ -63,7 +63,7 @@ while True:
         else:
             print("No color")
         last_color = current_color
-    time.sleep(0.1)  # Small delay to avoid spamming
+    time.sleep_ms(100)  # Small delay to avoid spamming
 
 ```
 
