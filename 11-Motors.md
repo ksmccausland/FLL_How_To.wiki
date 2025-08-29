@@ -7,7 +7,7 @@ import motor
 from hub import port
 ```
 
-Within the ```motor``` module we have the following basic run functions available:
+Within the ```motor``` module we have the following functions available to cause the motor to rotate:
 
 ### ```run()```
 Function that will start spinning the motor plugged into ```port``` at constant speed ```velocity```.  Acceleration is optional with default value of 1000.
@@ -15,6 +15,10 @@ Function that will start spinning the motor plugged into ```port``` at constant 
 ```python
 motor.run(port, velocity, *acceleration=1000)
 ```
+* port - the port into which the motor is plugged
+* velocity - speed at which the motor will rotate in degrees/second (range depends on motor, see below)
+* acceleration - how quickly the motor will take to go from 0 to velocity (range 1-10000)
+
 ```python
 # example 1
 motor.run(port.A, 500)
@@ -24,34 +28,30 @@ motor.run(port.A, 500)
 motor.run(port.A, 400, acceleration=250)
 ```
 
-* port - the port into which the motor is plugged
-* velocity - speed at which the motor will rotate in degrees/second (range depends on motor, see below)
-* acceleration - how quickly the motor will take to go from 0 to velocity (range 1-10000)
-
 ### ```run_for_degrees() - await```
 Spin the motor in ```port``` for the specified number of ```degrees``` at constant speed ```velocity```.  Optional to provide what motor should do upon completion via ```stop``` parameter and how fast to accelerate and decelerate.  Function can use the ```await``` call to wait for it to complete before running next.
 
 ```python
 motor.run_for_degrees(port, degrees, velocity, *stop=motor.BRAKE, *acceleration=1000, *deceleration=1000) # awaitable
 ```
-```python
-# example 1
-motor.run_for_degrees(port.A, 360, 500)
-```
-```python
-# example 2 
-motor.run_for_degrees(port.A, 720, 500, stop=motor.HOLD)
-```
-```python
-# example 3
-await motor.run_for_degrees(port.A, 360, 500)
-```
-
 * port - the port into which the motor is plugged
 * degrees - number of degrees the motor will turn
 * velocity - speed at which the motor will rotate in degrees/second (range depends on motor, see below)
+* stop - what the motor should do after function completion
 * acceleration - how quickly the motor will take to go from 0 to velocity (range 1-10000)
 * deceleration - how quickly the motor will take to go from 0 to velocity (range 1-10000)
+```python
+# Example 1
+motor.run_for_degrees(port.A, 360, 500)
+```
+```python
+# Example 2 
+motor.run_for_degrees(port.A, 720, 500, stop=motor.HOLD)
+```
+```python
+# Example 3
+await motor.run_for_degrees(port.A, 360, 500)
+```
 
 ### ```run_for_time() - await```
 Spin the motor in ```port``` for the specified amount of time in milliseconds as ```duration``` at constant speed ```velocity```.  Optional to provide what motor should do upon completion via ```stop``` parameter and how fast to accelerate and decelerate.  Function can use the ```await``` call to wait for it to complete before running next.
@@ -59,16 +59,22 @@ Spin the motor in ```port``` for the specified amount of time in milliseconds as
 ```python
 motor.run_for_time(port, duration, velocity, *stop=motor.BRAKE, *acceleration=1000, *deceleration=1000) # awaitable
 ```
+* port - the port into which the motor is plugged
+* duration - amount of time the motor will rotate for in milliseconds
+* velocity - speed at which the motor will rotate in degrees/second (range depends on motor, see below)
+* stop - what the motor should do after function completion
+* acceleration - how quickly the motor will take to go from 0 to velocity (range 1-10000)
+* deceleration - how quickly the motor will take to go from 0 to velocity (range 1-10000)
 ```python
-# example 1: spin for 1 second (1000ms)
+# Example 1: spin for 1 second (1000ms)
 motor.run_for_time(port.A, 1000, 500)
 ```
 ```python
-# example 2: spin for 5 seconds (5000ms)
+# Example 2: spin for 5 seconds (5000ms)
 motor.run_for_time(port.A, 5000, 500, stop=motor.BRAKE)
 ```
 ```python
-# example 3: wait for motor to spin for 1sec before continuing code
+# Example 3: wait for motor to spin for 1sec before continuing code
 await motor.run_for_time(port.A, 1000, 500)
 ```
 
@@ -78,6 +84,8 @@ Stop motion of the motor connected to ```port```.  Optional to provide what moto
 ```python
 stop(port, *stop)
 ```
+* port - the port into which the motor is plugged
+* stop - what the motor should do after function completion
 ```python
 # Example 1
 motor.stop(port.A)
@@ -87,9 +95,7 @@ motor.stop(port.A)
 motor.stop(port.A, stop=motor.COAST)
 ```
 
-* port - the port into which the motor is plugged
-
-The two main functions you'll likely use most are ```motor.run_for_degrees()``` and ```motor.run_for_time()```.  In FLL the main reason to use ```run_for_time()``` is if you anticipate the motor stalling, ie being stopped by what it's interacting with.  Let's imagine you set a motor with an arm on it to spin 720 degrees, but before the motor reaches 720 the arm runs into a wall!  If the motor can no longer spin, ie it has stalled, then the function cannot complete and your program may become stuck at that line!  For cases where this is a possibility it is better to use ```run_for_time()```.  That way, if you motor does stall, the program will still continue on after the time has completed.  And while the above two functions are simple on their own, when creating your own functions you'll likely use the ```run()``` and ```stop()``` functions to have a motor run until a condition is met.
+The two main functions you'll likely use most are ```motor.run_for_degrees()``` and ```motor.run_for_time()```.  In FLL the main reason to use ```run_for_time()``` is if you anticipate the motor stalling, ie being stopped by what it's interacting with.  Let's imagine you set a motor with an arm on it to spin 360 degrees, but before the motor reaches 360 the arm runs into a wall!  If the motor can no longer spin, ie it has stalled, then the function cannot complete and your program may become stuck at that line!  For cases where this is a possibility it is better to use ```run_for_time()```.  That way, if you motor does stall, the program will still continue on after the time has completed.  And while the above two functions are simple on their own, when creating your own functions you'll likely use the ```run()``` and ```stop()``` functions to have a motor run until a condition is met.
 
 When defining velocities of motors it's important to keep in mind that each different motor has a _max_ speed listed below:
 
@@ -104,7 +110,7 @@ Parameters without the ```*``` must have a value/input for the function to work.
 * ```motor.CONTINUE```: motor will not stop and will continue to run at velocity until stopped by another function call
 * ```motor.HOLD```: motor will actively hold it's position and if moved will try to return to stopped position
 
-The following program will allow you to check out how each of these ```stop``` conditions work on one of our robot's wheels.  When the program runs you can toggle between the different modes by pushing the left and right buttons on the hub.  When you push the button the light matrix will display what stop mode the motor is in, the wheel will spin 90 degrees, and the stop mode will then activate.  After the wheel has moved try to spin the wheel by hand.  You should notice that in ```BRAKE``` the motor is difficult to spin compared to ```COAST```, ```CONTINUE``` the motor doesn't stop until you push a button, and ```HOLD``` the motor is very difficult to move and even if it does budge a little, it will return back to it's hold position (*note that if you are able to move the motor too far the ```HOLD``` position it will release and default to brake).
+The following program will allow you to check what each of these ```stop``` conditions do to our robot's wheels.  When the program runs you can toggle between the different modes by pushing the left and right buttons on the hub.  When you push the button the light matrix will display what ```stop``` mode the motor is in, the wheel will spin 90 degrees, and the ```stop``` mode will then activate.  After the wheel has moved, try to spin the wheel by hand.  You should notice that in ```BRAKE``` the motor is difficult to spin compared to ```COAST```, but can still be spun.  ```CONTINUE``` the motor doesn't stop until you push a button, which executes the next function, and ```HOLD``` the motor is very difficult to move and even if it does, it will return back to it's hold position.  _NOTE_ that if you are able to move the motor too far from the initial ```HOLD``` position it will release and default to brake.
 
 ```python
 import motor
@@ -186,4 +192,31 @@ async def check_button_right():
             await runloop.sleep_ms(1)
 
 runloop.run(check_button_left(), check_button_right())
+```
+
+There's two other functions that can be useful when using motors for FLL.  The LEGO Spike Prime motors are a type of motor called a servo, meaning that the motor knows what it's current position is.  By using the following functions we can either have the motor tell us it's current position, or _we_ can tell the motor what we want it's current position to be.
+
+### ```relative_position()```
+Function that will return the relative position of the motor.
+
+```python
+motor.relative_position(port)
+```
+* port - the port into which the motor is plugged
+```python
+# Example
+motor.relative_position(port.A)
+```
+
+### ```reset_relative_position()```
+Function that will change the motor's relative position to whatever is specified in the ```position``` parameter.
+
+```python
+motor.reset_relative_position(port, position)
+```
+* port - the port into which the motor is plugged
+* position - value to wish to set the motor's current position to
+```python
+# Example
+motor.reset_relative_position(port.A, 0)
 ```
