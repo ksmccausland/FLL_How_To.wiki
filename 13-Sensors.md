@@ -34,30 +34,37 @@ The ```color()``` function will return the value of a detected color.  You can u
 import color_sensor
 from hub import port
 import color
+import time
 
+# Function to read the current color
 def color_is():
     return color_sensor.color(port.A)
 
-if color_is() is color.RED:
-    print("Red")
-elif color_is() is color.GREEN:
-    print("Green")
-elif color_is() is color.BLUE:
-    print("Blue")
-elif color_is() is color.MAGENTA:
-    print("Magenta")
-elif color_is() is color.YELLOW:
-    print("Yellow")
-elif color_is() is color.ORANGE:
-    print("Orange")
-elif color_is() is color.AZURE:
-    print("Azure")
-elif color_is() is color.BLACK:
-    print("Black")
-elif color_is() is color.WHITE:
-    print("White")
-else:
-    print("No color")
+# Map colors to names for printing
+color_names = {
+    color.RED: "Red",
+    color.GREEN: "Green",
+    color.BLUE: "Blue",
+    color.MAGENTA: "Magenta",
+    color.YELLOW: "Yellow",
+    color.ORANGE: "Orange",
+    color.AZURE: "Azure",
+    color.BLACK: "Black",
+    color.WHITE: "White"
+}
+
+last_color = None  # Keep track of last seen color
+
+while True:
+    current_color = color_is()
+    if current_color != last_color:  # Only print when it changes
+        if current_color in color_names:
+            print(color_names[current_color])
+        else:
+            print("No color")
+        last_color = current_color
+    time.sleep(0.1)  # Small delay to avoid spamming
+
 ```
 
 ### ```reflection()```
