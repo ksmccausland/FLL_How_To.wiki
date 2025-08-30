@@ -97,6 +97,7 @@ motor.stop(port.A, stop=motor.COAST)
 
 The two main functions you'll likely use most are ```motor.run_for_degrees()``` and ```motor.run_for_time()```.  In FLL the main reason to use ```run_for_time()``` is if you anticipate the motor stalling, ie being stopped by what it's interacting with.  Let's imagine you set a motor with an arm on it to spin 360 degrees, but before the motor reaches 360 the arm runs into a wall!  If the motor can no longer spin, ie it has stalled, then the function cannot complete and your program may become stuck at that line!  For cases where this is a possibility it is better to use ```run_for_time()```.  That way, if you motor does stall, the program will still continue on after the time has completed.  And while the above two functions are simple on their own, when creating your own functions you'll likely use the ```run()``` and ```stop()``` functions to have a motor run until a condition is met.
 
+### Motor Speeds
 When defining velocities of motors it's important to keep in mind that each different motor has a _max_ speed listed below:
 
 * Small motor: 660
