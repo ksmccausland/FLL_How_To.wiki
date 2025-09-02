@@ -29,6 +29,10 @@ This module will then give us the following functions, each of which has just a 
 
 ### ```color()```
 The ```color()``` function will return the value of a detected color.  You can use the ```color``` module to tell which color the returned value is.  Below is an example code which will print to the console which color is detected:
+```python
+color_sensor.color(port)
+```
+* port - hub port into which the sensor is plugged.
 
 ```python
 import color_sensor
@@ -69,3 +73,8 @@ while True:
 
 ### ```reflection()```
 The ```reflection()``` function will return the intensity of light reflected from an object in front of it on a scale of 0-100%; 0 being black and 100 being white.  While not useful for detecting color, this is great at following a black line on a white background, or the edge between a black and white space.
+
+```python
+color_sensor.reflection(port)
+```
+* port - hub port into which the sensor is plugged.
