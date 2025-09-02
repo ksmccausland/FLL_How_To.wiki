@@ -78,3 +78,11 @@ The ```reflection()``` function will return the intensity of light reflected fro
 color_sensor.reflection(port)
 ```
 * port - hub port into which the sensor is plugged.
+
+## Distance Sensor
+The distance sensor can be used to read how far the front of the sensor is from an object.  It has one primary function that FLL users will use called ```distance```.  To use the function we import the ```distance_sensor``` module and can call the function per below:
+```python
+import distance_sensor
+```
+```python
+distance_sensor_
