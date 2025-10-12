@@ -41,8 +41,8 @@ async def drive_straight(distance, speed):
 
     motor_pair.stop(motor_pair.PAIR_1)
 
-async def main()
-    await drive_straight(60, 300))
+async def main():
+    await drive_straight(60, 300)
 
-runloop.run(main)
+runloop.run(main())
 ```
