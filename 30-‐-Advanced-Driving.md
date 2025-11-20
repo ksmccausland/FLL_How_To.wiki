@@ -201,7 +201,7 @@ async def pid_turn(target_angle, *, max_speed=1000, acceleration=500, kp=.7, ki=
 # inputs are:
 #    distance - how far to drive in cm
 #    speed - how fast to drive (see motors for max limit)
-async def drive_straight(distance, speed, *, beep=True, accel=500):
+async def drive_straight(distance, speed, *, beep=True, accel=500, end=motor.HOLD):
     average_deg = 0
     direction = distance/abs(distance)
     robo_speed = int(speed * direction * -1)
@@ -228,7 +228,7 @@ async def drive_straight(distance, speed, *, beep=True, accel=500):
 
         average_deg = abs((motor.relative_position(LEFT_DRIVE)-motor.relative_position(RIGHT_DRIVE))/2)
 
-    motor_pair.stop(motor_pair.PAIR_1)
+    motor_pair.stop(motor_pair.PAIR_1, stop=end)
 
     # beep when function completes
     if(beep==True):
@@ -250,10 +250,13 @@ import runloop, motor_pair, motor
 from hub import motion_sensor, port, sound
 
 WHEEL_DIAMETER = 8.8    # wheel diameter in CM
+INVERT = 1              # use to invert drive direction
 
 # define drive motors and PAIR_1
 LEFT_DRIVE = port.A
 RIGHT_DRIVE = port.B
+LEFT_ATTACH = port.C
+RIGHT_ATTACH = port.D
 
 motor_pair.pair(motor_pair.PAIR_1, LEFT_DRIVE, RIGHT_DRIVE)
 DRIVE_PAIR = motor_pair.PAIR_1
@@ -265,7 +268,7 @@ async def pid_turn(target_angle, *, max_speed=1000, acceleration=500, kp=.7, ki=
     target_angle = target_angle*10
 
     # wait until robot motion is stable - comment out if there is too much lag
-    await runloop.until(motion_sensor.stable)
+    # await runloop.until(motion_sensor.stable)
 
     # Reset yaw to 0 before starting
     motion_sensor.reset_yaw(0)
@@ -315,7 +318,7 @@ async def pid_turn(target_angle, *, max_speed=1000, acceleration=500, kp=.7, ki=
 
 # distance (cm), speed (deg/s). Positive distance = forward.
 # accel/decel are distances (as a fraction of total) over which to ramp.
-async def drive_straight(distance, speed, *, beep=True, accel=0.25, decel=0.25):
+async def drive_straight(distance, speed, *, beep=True, accel=0.25, decel=0.25, end=motor.HOLD):
     # direction/sign
     direction = 1 if distance >= 0 else -1
     max_speed = abs(int(speed))
@@ -331,7 +334,7 @@ async def drive_straight(distance, speed, *, beep=True, accel=0.25, decel=0.25):
     motion_sensor.reset_yaw(0)
 
     # wait until robot motion is stable (optional)
-    await runloop.until(motion_sensor.stable)
+    # await runloop.until(motion_sensor.stable)
 
     def progress_deg():
         a = abs(motor.relative_position(LEFT_DRIVE))
@@ -360,14 +363,14 @@ async def drive_straight(distance, speed, *, beep=True, accel=0.25, decel=0.25):
 
         # apply direction (Spike Prime uses positive=one direction; your code used -*)
         # Keep your sign convention: multiply by direction and -1 as before.
-        cmd = target_speed * direction * -1
+        cmd = target_speed * direction * INVERT
 
         motor_pair.move_tank(DRIVE_PAIR, cmd - correction, cmd + correction)
 
         # update progress
         avg_deg = progress_deg()
 
-    motor_pair.stop(DRIVE_PAIR, stop=motor.SMART_BRAKE)
+    motor_pair.stop(DRIVE_PAIR, stop=motor.HOLD)
 
     if beep:
         sound.beep(500)
